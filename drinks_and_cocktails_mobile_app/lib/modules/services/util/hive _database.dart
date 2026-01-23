@@ -7,7 +7,7 @@ class HiveService {
   static final categoryBox = Hive.box<CategoryModel>('categoryBox');
     static final categoryDetailsBox = Hive.box<CategoryDetailsModel>('categoryDetailBox');
 
-    static final drinkDetailsBox = Hive.box<DrinkDetailModel>('categoryDetailBox');
+    static final drinkDetailsBox = Hive.box<DrinkDetailModel>('drinkDetailBox');
 
   static Future<void> saveCategories(List<CategoryModel> list) async {
     await categoryBox.clear();

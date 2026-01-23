@@ -1,14 +1,12 @@
 import 'package:drinks_and_cocktails_mobile_app/localization/app_translations.dart';
 import 'package:drinks_and_cocktails_mobile_app/modules/config/routes/routes.dart';
 import 'package:drinks_and_cocktails_mobile_app/modules/config/theme/theme.dart';
-import 'package:drinks_and_cocktails_mobile_app/modules/config/theme/theme_controller.dart';
 import 'package:drinks_and_cocktails_mobile_app/modules/data/models/category_detail_model.dart';
 import 'package:drinks_and_cocktails_mobile_app/modules/data/models/category_model.dart';
 import 'package:drinks_and_cocktails_mobile_app/modules/data/models/drink_details_model.dart';
 import 'package:drinks_and_cocktails_mobile_app/modules/get_x_state_mang/binding.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_instance/src/extension_instance.dart';
+
 
 import 'package:get/get_navigation/src/root/get_material_app.dart';
 
@@ -23,8 +21,12 @@ Future<void> main() async {
   Hive.registerAdapter(CategoryModelAdapter());
   Hive.registerAdapter(CategoryDetailsModelAdapter());
   Hive.registerAdapter(DrinkDetailModelAdapter());
+    Hive.registerAdapter(IngredientModelAdapter());
+
   await Hive.openBox<CategoryModel>('categoryBox');
   await Hive.openBox<CategoryDetailsModel>('categoryDetailBox');
+  await Hive.openBox<DrinkDetailModel>('drinkDetailBox');
+
   runApp(const MyApp());
 }
 

@@ -29,10 +29,10 @@ class AppTheme {
       fontWeight: FontWeight.w600,
       color: secondary,
     ),
-    headlineLarge: TextStyle(
+    headlineLarge: TextStyle( 
       fontSize: 24,
       fontWeight: FontWeight.bold,
-      color: primary,
+      color: secondary,
     ),
     headlineMedium: TextStyle(
       fontSize: 20,
@@ -48,7 +48,7 @@ class AppTheme {
     bodyLarge: TextStyle(
       fontSize: 16,
       fontWeight: FontWeight.w400,
-      color: neutralDark,
+      color: secondary,
     ),
     bodyMedium: TextStyle(
       fontSize: 14,
@@ -58,7 +58,7 @@ class AppTheme {
     labelLarge: TextStyle(
       fontSize: 14,
       fontWeight: FontWeight.w700,
-      color: accentOrange,
+      color: secondary,
     ),
   );
 
@@ -104,7 +104,7 @@ class AppTheme {
     return ThemeData(
       brightness: Brightness.light,
       primaryColor: primary,
-      scaffoldBackgroundColor: scaffoldBg,
+     
       colorScheme: ColorScheme.light(
         primary: primary,
         onPrimary: Colors.white,
@@ -114,8 +114,8 @@ class AppTheme {
         onSurface: primary,
         error: error,
         onError: Colors.white,
-        background: scaffoldBg,
-        onBackground: primary,
+        background: primary,
+       
         
       ),
       textTheme: textTheme,

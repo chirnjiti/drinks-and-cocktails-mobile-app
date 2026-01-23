@@ -1,8 +1,10 @@
 // routes.dart
-import 'package:drinks_and_cocktails_mobile_app/modules/presentations/screens/drinks_details.dart';
-import 'package:drinks_and_cocktails_mobile_app/modules/presentations/screens/home_screen.dart';
-import 'package:drinks_and_cocktails_mobile_app/modules/presentations/screens/splash.dart';
+import 'package:drinks_and_cocktails_mobile_app/modules/config/theme/theme_controller.dart';
+import 'package:drinks_and_cocktails_mobile_app/modules/features/screens/drinks_details.dart';
+import 'package:drinks_and_cocktails_mobile_app/modules/features/screens/home_screen.dart';
+import 'package:drinks_and_cocktails_mobile_app/modules/features/screens/splash.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 
 
 class AppRoutes {
@@ -10,15 +12,37 @@ class AppRoutes {
   static const home = '/home';
   static const drinkDetails = '/drink-details';
 
-  static final routes = [
-    GetPage(name: splash, page: () => const SplashScreen()),
-     GetPage(name: home, page: () =>  HomePage()),
-   GetPage(
-      name: drinkDetails,
-      page: () {
-        final id = Get.arguments as String;
-        return DrinkDetailPage(id: id);
-      },
-    ),
-  ];
+//--------------------------------------get_x_routing-----------------------------------//
+// static final routes = [
+//     GetPage(name: splash, page: () => const SplashScreen()),
+//      GetPage(name: home, page: () =>  HomePage()),
+//    GetPage(
+//       name: drinkDetails,
+//       page: () {
+//         final id = Get.arguments as String;
+//         return DrinkDetailPage(id: id);
+//       },
+      
+//     ),
+//   
+
+
+//--------------------------------------Go router--------------------------------------------------------
+
+static final GoRouter router=GoRouter(
+
+    initialLocation: splash, routes: [
+
+  GoRoute(
+        path: splash,
+        
+          builder: (context, state) => SplashScreen(),
+        ),
+      //   builder: (context, state) => const SplashScreen(),
+      // ),
+ GoRoute(path: home,builder: (context, state) => HomePage(),),
+ GoRoute(path: drinkDetails,builder: (context, state) => DrinkDetailPage(id:    state.extra as String  ),)
+]
+);
+
 }

@@ -3,6 +3,7 @@ import 'package:drinks_and_cocktails_mobile_app/modules/config/theme/theme_contr
 import 'package:drinks_and_cocktails_mobile_app/modules/features/screens/drinks_details.dart';
 import 'package:drinks_and_cocktails_mobile_app/modules/features/screens/home_screen.dart';
 import 'package:drinks_and_cocktails_mobile_app/modules/features/screens/splash.dart';
+import 'package:drinks_and_cocktails_mobile_app/modules/method_channel/method_channel.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 
@@ -36,7 +37,7 @@ static final GoRouter router=GoRouter(
   GoRoute(
         path: splash,
         
-          builder: (context, state) => SplashScreen(),
+          builder: (context, state) => BatteryPage(),
         ),
       //   builder: (context, state) => const SplashScreen(),
       // ),

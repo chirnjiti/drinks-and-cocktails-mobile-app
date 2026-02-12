@@ -7,6 +7,7 @@ import 'package:drinks_and_cocktails_mobile_app/modules/domain/usecase/category_
 import 'package:drinks_and_cocktails_mobile_app/modules/domain/usecase/drinks_detail_usecase.dart';
 import 'package:drinks_and_cocktails_mobile_app/modules/get_x_state_mang/drinks_details_controller.dart';
 import 'package:drinks_and_cocktails_mobile_app/modules/get_x_state_mang/home_controller.dart';
+import 'package:drinks_and_cocktails_mobile_app/modules/payment_gateway/payment_controller.dart';
 import 'package:drinks_and_cocktails_mobile_app/modules/services/networks/api_client.dart';
 import 'package:get/get.dart';
 
@@ -31,8 +32,9 @@ class ControllerBinding extends Bindings {
      final getDrinkDetailUseCase = GetDrinkDetailUseCase(drinkDetailsCategoriesrepo);
      
     Get.put(HomeController(usecase,usecaseofdetailed));
+    
     Get.put(DrinkDetailController(getDrinkDetailUseCase));
-
+  //  Get.put(PaymentController());
 
   
 }
